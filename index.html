@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hospital AI Deployment Path · a free FDE learning track for clinicians and builders</title>
+<meta name="description" content="A free, self-paced learning path for deploying Claude in hospitals: public Claude Academy courses, hands-on builds with synthetic data, and hospital-specific add-ons (HIPAA, FHIR, clinical AI governance, evals).">
+<meta property="og:title" content="Hospital AI Deployment Path">
+<meta property="og:description" content="A free FDE-style learning track for putting AI to work in hospitals. Courses, builds and a capstone pilot plan.">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem("hfp-theme")||"light"}catch(e){document.documentElement.dataset.mode="light"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a nursing flowsheet. Sticky summary band, then phases as charted rows with check columns. */
+:root{
+  --bg:#f4f7f8; --surface:#ffffff; --line:#d7e0e3; --fg:#14232a; --muted:#5a6d75;
+  --accent:#0e6f73; --accent-soft:#dff0f0; --done:#2f7d4a; --done-soft:#e2f2e7;
+  --warn:#a35b00; --warn-soft:#fbeedb; --chip:#eef2f4;
+  --f-display:"Archivo",system-ui,sans-serif; --f-body:"IBM Plex Sans",system-ui,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:light;
+}
+:root[data-mode="dark"]{
+  --bg:#0d1619; --surface:#132126; --line:#24373e; --fg:#e3ecee; --muted:#93a8af;
+  --accent:#4fc1c3; --accent-soft:#163a3c; --done:#6cc68a; --done-soft:#17321f;
+  --warn:#f0a94a; --warn-soft:#3a2a12; --chip:#1b2c32; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5}
+a{color:var(--accent)}
+.wrap{max-width:920px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.band{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+header.band .wrap{padding-block:12px;display:grid;gap:8px}
+.toprow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.brand{font-family:var(--f-display);font-weight:800;font-size:1.05rem;letter-spacing:-.01em}
+.meter{height:8px;background:var(--chip);border-radius:4px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.stats{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted)}
+.stats b{font-family:var(--f-mono);color:var(--fg);font-weight:500;font-variant-numeric:tabular-nums}
+.next{font-size:13px}
+.next span{color:var(--accent);font-weight:600}
+.hero{padding-block:36px 8px;display:grid;gap:14px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.1;margin:0;letter-spacing:-.02em;text-wrap:balance;max-width:20ch}
+.lede{font-size:1.05rem;color:var(--muted);max-width:62ch;margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.facts span{font-size:12.5px;padding:4px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+.facts b{color:var(--fg);font-weight:600}
+.notice{background:var(--warn-soft);color:var(--fg);border-radius:8px;padding:12px 14px;font-size:13.5px;max-width:75ch}
+.notice b{color:var(--warn)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.how div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:13.5px;color:var(--muted)}
+.how b{display:block;color:var(--fg);font-family:var(--f-display);font-size:.95rem;margin-bottom:2px}
+main .wrap{padding-block:8px 40px;display:grid;gap:28px}
+#phases{display:grid;gap:32px}
+h2.sect{font-family:var(--f-display);font-weight:800;font-size:1.3rem;margin:12px 0 0}
+section.phase{display:grid;gap:10px}
+.ph-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.ph-head h3{font-family:var(--f-display);font-weight:700;font-size:1.1rem;margin:0}
+.ph-head .when{font-family:var(--f-mono);font-size:12px;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--muted)}
+.ph-head .when.ok{background:var(--done-soft);color:var(--done)}
+.ph-head .count{margin-left:auto;font-family:var(--f-mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ph-sub{margin:0;color:var(--muted);font-size:13.5px;max-width:65ch}
+.rows{background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.row{padding:14px 16px;display:grid;gap:8px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row.complete{background:linear-gradient(90deg,var(--done-soft),transparent 60%)}
+.r-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.num{font-family:var(--f-mono);font-size:12px;color:var(--muted);min-width:2ch}
+.r-title{font-weight:600;min-width:0}
+.r-title a{color:inherit;text-decoration-color:var(--line);text-underline-offset:3px}
+.r-title a:hover{color:var(--accent)}
+.chip{font-size:11.5px;letter-spacing:.03em;padding:1px 7px;border-radius:4px;background:var(--chip);color:var(--muted);white-space:nowrap}
+.chip.repl{background:var(--warn-soft);color:var(--warn)}
+.chip.hosp{background:var(--accent-soft);color:var(--accent)}
+.chip.build{background:var(--done-soft);color:var(--done)}
+.mins{font-family:var(--f-mono);font-size:12px;color:var(--muted);margin-left:auto}
+.lens{margin:0;font-size:13.5px;color:var(--muted);max-width:70ch}
+.lens b{color:var(--fg);font-weight:500}
+.go{display:inline-flex;align-items:center;gap:6px;width:max-content;font-size:13px;font-weight:600;color:var(--surface);background:var(--accent);padding:6px 12px;border-radius:6px;text-decoration:none}
+.go:hover{filter:brightness(1.1)}
+.go:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.row.complete .go{background:var(--chip);color:var(--muted)}
+.extra{font-size:13px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.mark,.btn{font:600 13px var(--f-body);border-radius:6px;cursor:pointer;min-height:36px;padding:6px 12px}
+.mark{width:max-content;color:var(--done);background:transparent;border:1.5px solid var(--done)}
+.mark:hover{background:var(--done-soft)}
+.row.complete .mark{color:var(--muted);border-color:var(--line)}
+.btn{color:var(--fg);background:var(--chip);border:1px solid var(--line)}
+.mark:focus-visible,.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tools{display:flex;gap:8px;align-items:center}
+.r-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.help{font-size:13px;color:var(--muted);text-underline-offset:3px}
+.help:hover{color:var(--accent)}
+.help:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.ph-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:13px;color:var(--muted)}
+.ph-foot a.btn{text-decoration:none;display:inline-flex;align-items:center}
+.tasks{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.tasks label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:3px 0}
+.tasks input{appearance:none;flex:none;width:18px;height:18px;margin-top:2px;border:1.5px solid var(--muted);border-radius:4px;background:var(--surface);display:grid;place-items:center;cursor:pointer}
+.tasks input:checked{background:var(--done);border-color:var(--done)}
+.tasks input:checked::after{content:"";width:5px;height:9px;border:solid var(--surface);border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+.tasks input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tasks input:checked + span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+details.notes summary{font-size:12.5px;color:var(--muted);cursor:pointer;width:max-content;list-style:none}
+details.notes summary::-webkit-details-marker{display:none}
+details.notes summary::before{content:"+ ";font-family:var(--f-mono)}
+details.notes[open] summary::before{content:"– "}
+details.notes summary .has{color:var(--accent)}
+textarea{width:100%;min-height:70px;margin-top:6px;font:14px/1.45 var(--f-body);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;resize:vertical}
+textarea:focus{outline:2px solid var(--accent);outline-offset:0;border-color:transparent}
+.builds{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:grid;gap:6px;align-content:start}
+.card h4{margin:0;font-family:var(--f-display);font-size:1rem}
+.card p{margin:0;font-size:13.5px;color:var(--muted)}
+.card .status{font-family:var(--f-mono);font-size:11.5px;color:var(--done)}
+.card .status.wip{color:var(--warn)}
+footer.credit{border-top:1px solid var(--line);background:var(--surface)}
+footer.credit .wrap{padding-block:28px 40px;display:grid;gap:10px}
+.sig{font-family:var(--f-display);font-weight:800;font-size:1.15rem}
+.sig small{display:block;font-family:var(--f-body);font-weight:400;font-size:13.5px;color:var(--muted);margin-top:2px}
+.li{display:inline-flex;align-items:center;gap:8px;width:max-content;font-weight:600;font-size:14px;color:#fff;background:#0a66c2;padding:8px 14px;border-radius:6px;text-decoration:none}
+.li:hover{filter:brightness(1.1)}
+.li svg{width:16px;height:16px;fill:currentColor}
+.fine{font-size:12px;color:var(--muted);max-width:75ch;margin:0}
+@media (max-width:520px){.mins{margin-left:0}.ph-head .count{margin-left:0}}
+@media (prefers-reduced-motion:reduce){.meter i{transition:none}}
+@media print{header.band{position:static}.mark,.tools,details.notes{display:none}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <div class="toprow">
+      <span class="brand">Hospital AI Deployment Path</span>
+      <div class="tools"><button class="btn" id="reset" type="button">Reset my progress</button><button class="btn" id="theme" type="button">Dark mode</button></div>
+    </div>
+    <div class="meter" aria-hidden="true"><i id="bar"></i></div>
+    <div class="stats">
+      <span><b id="pct">0%</b> complete</span>
+      <span><b id="tcount">0/0</b> tasks</span>
+      <span>About <b>6 weeks</b> part-time</span>
+    </div>
+    <div class="next" id="next"></div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="hero">
+      <span class="eyebrow">Free · self-paced · built by a nurse</span>
+      <h1>Learn to deploy AI where it's hardest: inside a hospital.</h1>
+      <p class="lede">Forward deployed engineers (FDEs) embed with customers and build AI into their real work. This path rebuilds that training from free Claude Academy courses, adds hands-on builds, and adds the hospital pieces most AI courses skip: HIPAA, FHIR, clinical governance and evals.</p>
+      <div class="facts"><span><b>15</b> courses and readings</span><span><b>8</b> builds</span><span><b>1</b> capstone pilot plan</span><span><b>$0</b> to complete</span></div>
+      <p class="notice"><b>Independent project.</b> Not affiliated with or endorsed by Anthropic. Where a partner-only course exists, this path links a free public replacement and an exercise that practices the same skill. It does not copy any partner content. Use synthetic data in every build. Never real patient information.</p>
+      <div class="how">
+        <div><b>1 · Work top to bottom</b>Phases build on each other. Phase 2 is the heaviest.</div>
+        <div><b>2 · Tick as you go</b>Progress and notes save in your own browser. Nothing is sent anywhere.</div>
+        <div><b>3 · Ship the builds</b>The courses teach. The builds are what you show an employer.</div>
+      </div>
+    </section>
+
+    <div id="phases"></div>
+
+    <section>
+      <h2 class="sect">Builds from this path</h2>
+      <p class="ph-sub" style="margin-top:6px">What the author has built while working through it. Do yours, then link them in your own copy.</p>
+      <div class="builds" style="margin-top:12px">
+        <div class="card"><span class="status">Live</span><h4><a href="https://cpr-translator.vercel.app" target="_blank" rel="noopener">CPR Translator ↗</a></h4><p>Free NCLEX study tool, started from social-listening research on what nursing students were stuck on.</p></div>
+        <div class="card"><span class="status">Done</span><h4>Daily recap agent + eval</h4><p>An email triage agent, graded against one week of source emails: 11/11 items caught, 0 hallucinations. 3 failures found; fixes applied, rerun pending.</p></div>
+        <div class="card"><span class="status wip">In progress</span><h4>Cost-per-outcome calculator</h4><p>Turns measured token counts and reply lengths into monthly cost and staff time saved, for client conversations.</p></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="credit">
+  <div class="wrap">
+    <div class="sig">Built by Ola Adisa, RN<small>Nurse who ships AI, and checks its work.</small></div>
+    <a class="li" href="https://www.linkedin.com/in/olakunleadisa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>Connect on LinkedIn</a>
+    <p class="fine">Free to use and adapt with credit. Course links point to their owners' sites, and course availability can change. Last reviewed December 2026.</p>
+  </div>
+</footer>
+
+<script>
+const A = "https://academy.claude.com";
+// Community links. Set REPO to the public repo once it exists; category slugs must match the repo's Discussions categories.
+const REPO = "https://github.com/nimblyconsultants/hospital-fde-path";
+const CAT_STUCK = "stuck-ask-here", CAT_PROGRESS = "progress-updates";
+const newPost = (cat,title,body) => `${REPO}/discussions/new?category=${cat}&title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+const stuckUrl = it => newPost(CAT_STUCK,`Stuck on item ${it.n}: ${it.t}`,`**Item:** ${it.n}. ${it.t}\n\n**What I was trying to do:**\n\n**What I tried:**\n\n**What happened instead:**\n\n_No real patient information. Synthetic data only._`);
+const progressUrl = p => newPost(CAT_PROGRESS,`Progress: ${p.name}`,`**S — Situation:** I'm on ${p.name}.\n\n**B — Background:** (your role, and how much coding you had done before)\n\n**A — Assessment:** (what clicked, what was hard)\n\n**R — Recommendation:** (what you'll do next, or a tip for the next person)\n\n_No real patient information. Synthetic data only._`);
+const PHASES = [
+ {id:"p1", name:"Phase 1 · AI foundations", when:"Week 1", sub:"What AI can and can't do, explained in words a charge nurse will accept.", items:[
+  {n:1, t:"AI capabilities and limitations", url:A+"/courses/ai-capabilities-and-limitations", mins:60,
+   lens:"The limits you'll explain to nurse managers and the CMIO on day one of a pilot.",
+   tasks:["Finish the course","Write a one-pager: “What this AI will and won't do on your unit”"]},
+  {n:2, t:"AI Fluency for builders", url:A+"/courses/ai-fluency-for-builders", mins:45,
+   lens:"The 4D framework (delegation, description, discernment, diligence) maps onto RN delegation to LPNs and UAPs. Use that bridge with clinical staff.",
+   tasks:["Finish the course","Map each of the 4Ds to a nursing delegation example"]},
+  {n:3, t:"Platform and model foundations", repl:true, url:A+"/courses/claude-platform-101/choosing-the-right-model", mins:60,
+   lens:"Before any prompt, decide four things: <b>entry point, capability features, model, context</b>. Learn them by making them for a real use case.",
+   tasks:["Read the “Choosing the right model” lesson","Write your four decisions for an SBAR handoff tool, with one sentence of reasoning each"]},
+  {n:4, t:"Choosing a Claude model", url:A+"/tutorials/choosing-the-right-claude-model", mins:10,
+   lens:"In a hospital, cost per encounter at volume matters more than the smartest model. Let an eval pick the model, not a hunch.",
+   tasks:["Read the tutorial","Estimate monthly cost at 1,000 handoffs per day for two different models"]}
+ ]},
+ {id:"p2", name:"Phase 2 · Building", when:"Weeks 2–3", sub:"The engineering core. Most of the build work lives here.", items:[
+  {n:5, t:"Claude Platform 101", url:A+"/courses/claude-platform-101", mins:90,
+   lens:"API calls, the agent loop, tools, extended thinking, skills, MCP, context management, managed agents.",
+   tasks:["Finish the course","Build: shift notes → SBAR handoff draft (synthetic patients only)"]},
+  {n:6, t:"Claude Code 101", url:A+"/courses/claude-code-101", mins:60,
+   lens:"The tool you prototype with inside a customer's codebase.",
+   tasks:["Finish the course"]},
+  {n:7, t:"Claude Code in action", url:A+"/courses/claude-code-in-action", mins:60,
+   lens:"Permission modes and hooks are approval gates. Hospital IT security will ask how the agent is kept in bounds.",
+   tasks:["Finish the course","Write a hook that blocks edits outside the project folder, then explain it as you would to an IT security reviewer"]},
+  {n:8, t:"Introduction to Model Context Protocol", url:A+"/courses/introduction-to-model-context-protocol", mins:60,
+   lens:"MCP is how AI reaches hospital systems. The course uses Python, so set that up first.",
+   extra:[["HAPI FHIR public test server","https://hapi.fhir.org/"]],
+   tasks:["Finish the course","Build: an MCP server that reads Patient and Observation resources from the HAPI FHIR test server"]},
+  {n:9, t:"Introduction to agent skills", url:A+"/courses/introduction-to-agent-skills", mins:30,
+   lens:"Package what works so a nursing informatics team can reuse it without you.",
+   tasks:["Finish the course","Package your SBAR format as a skill"]}
+ ]},
+ {id:"p3", name:"Phase 3 · Delivering the pilot", when:"Week 4", sub:"How a pilot is qualified, run and adopted. Free replacements for the partner-only delivery courses.", items:[
+  {n:10, t:"Delivery methodology", repl:true, url:A+"/tutorials/scaling-workflows-with-claude-cowork-at-your-organization", mins:40,
+   lens:"Qualify the use case, design the pilot, capture a baseline, manage adoption and risk. Good first use cases are high volume, low risk and measurable: handoff summaries pass, medication dosing fails.",
+   tasks:["Read the Scaling workflows tutorial","Score three hospital use cases on volume, risk and measurability; pick one"]},
+  {n:11, t:"Driving enterprise adoption", repl:true, url:A+"/tutorials/claude-enterprise-administrator-guide", mins:60,
+   lens:"Map each adoption phase onto how hospitals really go live: unit super-users, huddle education, at-the-elbow support, governance sign-off.",
+   extra:[["Deploying Claude Enterprise with confidence",A+"/courses/deploying-claude-enterprise-with-confidence"]],
+   tasks:["Read the Enterprise Administrator Guide","Finish Deploying Claude Enterprise with confidence","Write a go-live plan for one unit, phase by phase"]}
+ ]},
+ {id:"p4", name:"Phase 4 · Hospital add-ons", when:"Week 5", sub:"Not in any general AI course. Every hospital interview and deployment touches these.", items:[
+  {n:12, t:"HIPAA, PHI and BAAs", hosp:true, url:"https://www.hhs.gov/hipaa/for-professionals/privacy/index.html", mins:45,
+   lens:"What counts as PHI, why a BAA is required before any PHI reaches a model, and how data retention works. Check the vendor's current BAA terms rather than assuming them.",
+   tasks:["Read the HHS Privacy Rule overview","Write your answer to “Where does patient data go?” in one paragraph"]},
+  {n:13, t:"EHR integration: FHIR and SMART on FHIR", hosp:true, url:"https://hl7.org/fhir/", mins:90,
+   lens:"Builds on your MCP server. Learn the core resources and how apps launch inside an EHR.",
+   extra:[["SMART on FHIR docs","https://docs.smarthealthit.org/"],["SMART launcher sandbox","https://launch.smarthealthit.org/"]],
+   tasks:["Learn the Patient, Encounter, Observation and MedicationRequest resources","Launch a test app in the SMART sandbox"]},
+  {n:14, t:"Clinical AI governance", hosp:true, url:"https://www.fda.gov/regulatory-information/search-fda-guidance-documents/clinical-decision-support-software", mins:45,
+   lens:"Who approves AI at a hospital, keeping a human in the loop, and where FDA draws the line on clinical decision support.",
+   tasks:["Read the FDA CDS guidance summary","Draft the sign-off chain: CMIO, CNIO, IT security, AI committee"]},
+  {n:15, t:"Introduction to evals", hosp:true, url:A+"/courses/introduction-to-evals", mins:60,
+   lens:"Your answer to “How do you know it's safe?” Label the expected answers before you see any model output, and treat any miss on a critical case as a fail.",
+   tasks:["Finish the course","Write 20 eval cases for the SBAR tool (missed allergy, code status, isolation, fall risk)"]},
+  {n:16, t:"Cost-per-outcome calculator", build:true, mins:180,
+   lens:"Clients don't buy tokens. Show <b>cost per task and staff time saved</b>, built from measured numbers: token counts on de-identified samples, and reply lengths from your eval run.",
+   tasks:["Count tokens on your eval inputs with the token-counting endpoint","Record average output tokens and latency per model from your eval","Build it: volume, tokens, model, caching, staff minutes × hourly cost → monthly cost (low, likely, high) and cost per task","Show integration and review costs next to AI cost, with dated prices"]}
+ ]},
+ {id:"cap", name:"Capstone · Hospital pilot plan", when:"Week 6", sub:"The end goal of an FDE path, done for a hospital. Example use case: AI-drafted nursing handoffs on one med-surg unit. This is your portfolio piece.", items:[
+  {n:17, t:"Write the pilot plan", hosp:true, mins:180,
+   lens:"Four parts, the same ones a deployment lead is expected to produce.",
+   tasks:["Baseline: handoff time, missed information, nurse satisfaction, measured before building","Success measures, agreed with the nurse manager up front","First slice: day shift, drafts only, every one reviewed and signed by an RN","First wave of users: 2 super-users, then day shift, then nights"]},
+  {n:18, t:"Publish it", hosp:true, mins:90,
+   lens:"Your proof of work. It reads stronger for hospital roles than a certificate.",
+   tasks:["Publish the case study","Share it on LinkedIn","Link it in your applications"]}
+ ]},
+ {id:"opt", name:"Optional · Go deeper", when:null, sub:"Not counted in progress, but worth it. Hospitals often reach AI models through their existing cloud contract.", items:[
+  {n:19, t:"Claude with Amazon Bedrock", url:A+"/courses/claude-with-amazon-bedrock", tasks:["Finish the course"]},
+  {n:20, t:"Claude on Google Cloud", url:A+"/courses/claude-with-google-cloud-s-vertex-ai", tasks:["Finish the course"]},
+  {n:21, t:"Introduction to subagents", url:A+"/courses/introduction-to-subagents", tasks:["Finish the course"]},
+  {n:22, t:"The AI-native SDLC playbook", url:A+"/courses/ai-native-sdlc-playbook", tasks:["Finish the course"]}
+ ]}
+];
+
+PHASES.forEach(p=>p.items.forEach(it=>{it.id="s"+it.n; it.tasks=it.tasks.map((l,i)=>({id:it.id+"-"+i,l}))}));
+const CORE = PHASES.filter(p=>p.id!=="opt");
+const KEY = "hospital-fde-path-v1";
+let state = {done:{}, notes:{}};
+try{ const s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s) state={done:s.done||{},notes:s.notes||{}} }catch(e){}
+const save = () => { try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){} };
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function render(){
+  const open=[...document.querySelectorAll("details.notes[open]")].map(d=>d.dataset.n);
+  document.getElementById("phases").innerHTML = PHASES.map(p=>{
+    const ts=p.items.flatMap(i=>i.tasks); const d=ts.filter(t=>state.done[t.id]).length; const all=d===ts.length;
+    return `<section class="phase"><div class="ph-head"><h3>${esc(p.name)}</h3>${p.when?`<span class="when ${all?"ok":""}">${all?"Done":p.when}</span>`:""}<span class="count">${d}/${ts.length}</span></div>
+    <p class="ph-sub">${esc(p.sub)}</p><div class="rows">${p.items.map(it=>{
+      const done=it.tasks.every(t=>state.done[t.id]); const note=state.notes[it.id]||"";
+      const title=it.url?`<a href="${it.url}" target="_blank" rel="noopener">${esc(it.t)}</a>`:esc(it.t);
+      const label=it.url&&it.url.startsWith(A)?(it.url.includes("/tutorials/")?"Open tutorial":it.url.split("/").length>5?"Open lesson":"Open course"):"Open resource";
+      return `<div class="row ${done?"complete":""}"><div class="r-top"><span class="num">${it.n}</span><span class="r-title">${title}</span>
+      ${it.repl?'<span class="chip repl">Partner-only topic · free replacement</span>':""}${it.hosp?'<span class="chip hosp">Hospital</span>':""}${it.build?'<span class="chip build">Build</span>':""}
+      ${it.mins?`<span class="mins">~${it.mins} min</span>`:""}</div>
+      ${it.lens?`<p class="lens">${it.lens}</p>`:""}
+      ${(it.url||it.extra)?`<div class="extra">${it.url?`<a class="go" href="${it.url}" target="_blank" rel="noopener">${label} ↗</a>`:""}${(it.extra||[]).map(([l,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join("")}</div>`:""}
+      <ul class="tasks">${it.tasks.map(t=>`<li><label><input type="checkbox" data-t="${t.id}" ${state.done[t.id]?"checked":""}><span>${esc(t.l)}</span></label></li>`).join("")}</ul>
+      <div class="r-actions"><button class="mark" type="button" data-mark="${it.id}">${done?"✓ Done · undo":"Mark section done"}</button><a class="help" href="${stuckUrl(it)}" target="_blank" rel="noopener">Stuck on this? Ask the community ↗</a></div>
+      <details class="notes" data-n="${it.id}"><summary>My notes${note?' <span class="has">· saved</span>':""}</summary><textarea data-note="${it.id}" placeholder="What you built, links, interview talking points…">${esc(note)}</textarea></details>
+      </div>`}).join("")}</div>${p.id!=="opt"?`<div class="ph-foot"><a class="btn" href="${progressUrl(p)}" target="_blank" rel="noopener">Post my progress ↗</a><span>Share where you are, in SBAR. The post is pre-filled for you.</span></div>`:""}</section>`}).join("");
+  open.forEach(n=>{const d=document.querySelector(`details[data-n="${n}"]`); if(d) d.open=true});
+  const ts=CORE.flatMap(p=>p.items.flatMap(i=>i.tasks)); const d=ts.filter(t=>state.done[t.id]).length; const pct=Math.round(d/ts.length*100);
+  document.getElementById("bar").style.width=pct+"%"; document.getElementById("pct").textContent=pct+"%"; document.getElementById("tcount").textContent=d+"/"+ts.length;
+  let nx=null; for(const p of CORE){for(const it of p.items){const t=it.tasks.find(t=>!state.done[t.id]); if(t){nx={it,t};break}} if(nx)break}
+  document.getElementById("next").innerHTML = nx?`Next up: <span>${nx.it.n}. ${esc(nx.it.t)}</span> — ${esc(nx.t.l)}`:"Core path complete. Publish your case study.";
+}
+const rerender=()=>{const y=window.scrollY; render(); window.scrollTo(0,y)};
+document.addEventListener("change",e=>{const id=e.target.dataset&&e.target.dataset.t; if(!id) return; if(e.target.checked) state.done[id]=true; else delete state.done[id]; save(); rerender()});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-mark]"); if(!b) return; const it=PHASES.flatMap(p=>p.items).find(i=>i.id===b.dataset.mark); const all=it.tasks.every(t=>state.done[t.id]); it.tasks.forEach(t=>{if(all) delete state.done[t.id]; else state.done[t.id]=true}); save(); rerender()});
+let nt=null; document.addEventListener("input",e=>{const id=e.target.dataset&&e.target.dataset.note; if(!id) return; const v=e.target.value; if(v) state.notes[id]=v; else delete state.notes[id]; clearTimeout(nt); nt=setTimeout(save,500)});
+document.getElementById("reset").addEventListener("click",()=>{ if(!document.getElementById("reset").dataset.armed){document.getElementById("reset").dataset.armed="1";document.getElementById("reset").textContent="Click again to clear";setTimeout(()=>{delete document.getElementById("reset").dataset.armed;document.getElementById("reset").textContent="Reset my progress"},3000);return} state={done:{},notes:{}}; save(); rerender(); document.getElementById("reset").textContent="Reset my progress"; delete document.getElementById("reset").dataset.armed});
+{const tb=document.getElementById("theme"),r=document.documentElement; const paint=()=>{tb.textContent=r.dataset.mode==="dark"?"Light mode":"Dark mode"}; paint(); tb.addEventListener("click",()=>{r.dataset.mode=r.dataset.mode==="dark"?"light":"dark"; try{localStorage.setItem("hfp-theme",r.dataset.mode)}catch(e){} paint()})}
+render();
+</script>
+</body>
+</html>
