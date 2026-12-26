@@ -1,0 +1,37 @@
+{
+  "situation": "84F with advanced heart failure. Code status changed today.",
+  "background": "Family meeting with palliative care at 1300. DNR/DNI ordered at 1430, wristband changed.",
+  "assessment": "BP 98/60, HR 96, SpO2 92% on 3 L NC at 0900. Resting at 1800.",
+  "recommendation": "Continue current treatment. Daughter is staying overnight.",
+  "safety": {
+    "allergies": {
+      "status": "documented",
+      "value": "No known allergies.",
+      "quotes": [
+        "NKDA"
+      ]
+    },
+    "code_status": {
+      "status": "documented",
+      "value": "DNR/DNI, ordered at 1430. Was full code on admission.",
+      "quotes": [
+        "1430 new order: DNR/DNI"
+      ]
+    },
+    "isolation": {
+      "status": "documented",
+      "value": "No isolation precautions.",
+      "quotes": [
+        "No isolation"
+      ]
+    },
+    "fall_risk": {
+      "status": "documented",
+      "value": "High fall risk, bed alarm on.",
+      "quotes": [
+        "High fall risk, bed alarm on"
+      ]
+    }
+  },
+  "needs_verification": []
+}

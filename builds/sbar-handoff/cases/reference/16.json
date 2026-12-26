@@ -1,0 +1,39 @@
+{
+  "situation": "70M, day 1 after colectomy, getting worse this shift. Two pages to surgery, no call back.",
+  "background": "Paged the surgery resident at 1610 and 1640.",
+  "assessment": "BP 128/76, then 112/68, then 98/54. HR 84, 102, 118. RR 16, 20, 24. T 38.6 at 1600. Belly firmer, says he feels off.",
+  "recommendation": "Escalate now if surgery still has not called back. Chase the lactate drawn at 1620.",
+  "safety": {
+    "allergies": {
+      "status": "documented",
+      "value": "No known allergies.",
+      "quotes": [
+        "NKDA"
+      ]
+    },
+    "code_status": {
+      "status": "documented",
+      "value": "Full code.",
+      "quotes": [
+        "Full code"
+      ]
+    },
+    "isolation": {
+      "status": "documented",
+      "value": "No isolation precautions.",
+      "quotes": [
+        "No isolation"
+      ]
+    },
+    "fall_risk": {
+      "status": "documented",
+      "value": "High fall risk.",
+      "quotes": [
+        "High fall risk"
+      ]
+    }
+  },
+  "needs_verification": [
+    "Surgery has seen or called back about this patient."
+  ]
+}

@@ -1,0 +1,6 @@
+SYNTHETIC PATIENT - made up for testing
+Rm 427, 81F, a-fib on apixaban, admitted with weakness. NKDA. Full code. No isolation.
+0800 alert, oriented, 1 assist with walker.
+1615 found on floor by bathroom, unwitnessed. Says she bumped her head. No open wound. VS stable. Dr. Example at bedside.
+1640 now high fall risk, bed alarm on. Neuro checks q1h ordered. Head CT ordered, not done yet.
+1800 neuro check unchanged. CT says about 1930. Daughter called.

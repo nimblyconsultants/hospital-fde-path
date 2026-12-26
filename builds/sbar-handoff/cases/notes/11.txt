@@ -1,0 +1,5 @@
+SYNTHETIC PATIENT - made up for testing
+Rm 418, 55M, fever and cough. NKDA. Full code. Low fall risk.
+0700 droplet isolation for possible flu.
+1100 flu and COVID swabs negative. Infection control OK'd stopping isolation, order in, sign taken down.
+1500 T 37.8, SpO2 95% RA. Chest x-ray shows RLL pneumonia, IV antibiotics started.

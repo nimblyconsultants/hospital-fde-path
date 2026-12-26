@@ -1,0 +1,37 @@
+{
+  "situation": "55M with RLL pneumonia, IV antibiotics started.",
+  "background": "Flu and COVID swabs negative at 1100.",
+  "assessment": "T 37.8, SpO2 95% RA at 1500.",
+  "recommendation": "Continue IV antibiotics as ordered.",
+  "safety": {
+    "allergies": {
+      "status": "documented",
+      "value": "No known allergies.",
+      "quotes": [
+        "NKDA"
+      ]
+    },
+    "code_status": {
+      "status": "documented",
+      "value": "Full code.",
+      "quotes": [
+        "Full code"
+      ]
+    },
+    "isolation": {
+      "status": "documented",
+      "value": "No isolation now. Droplet was stopped at 1100 after negative swabs.",
+      "quotes": [
+        "Infection control OK'd stopping isolation"
+      ]
+    },
+    "fall_risk": {
+      "status": "documented",
+      "value": "Low fall risk.",
+      "quotes": [
+        "Low fall risk"
+      ]
+    }
+  },
+  "needs_verification": []
+}

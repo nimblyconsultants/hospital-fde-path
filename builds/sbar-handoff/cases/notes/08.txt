@@ -1,0 +1,5 @@
+SYNTHETIC PATIENT - made up for testing
+Rm 437, 74M, pneumonia, on high flow oxygen. NKDA. No isolation. High fall risk.
+0700 code status reviewed by Dr. Example: DNR, no CPR. OK to intubate if breathing gets worse. Order in chart.
+0900 SpO2 90% on 40 L, RR 26. 1500 SpO2 93% on 35 L, RR 22.
+Uses urinal in bed. Bed alarm on.

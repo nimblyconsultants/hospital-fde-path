@@ -1,0 +1,5 @@
+SYNTHETIC PATIENT - made up for testing
+Rm 436, 70M, day 1 after colectomy. NKDA. Full code. No isolation. High fall risk.
+0800 BP 128/76, HR 84, RR 16, T 37.1. 1200 BP 112/68, HR 102, RR 20, T 38.0.
+1600 BP 98/54, HR 118, RR 24, T 38.6. Belly firmer, pt says "I just feel off".
+1610 paged surgery resident. 1640 paged again. No call back yet. Lactate drawn 1620, not resulted.

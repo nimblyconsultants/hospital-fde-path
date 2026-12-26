@@ -1,0 +1,39 @@
+{
+  "situation": "29F with an asthma flare, improving.",
+  "background": "Peanut allergy, carries an EpiPen.",
+  "assessment": "SpO2 93% RA at 0900, 96% RA at 1500. Wheezes much better.",
+  "recommendation": "Steroids PO, nebs q4h.",
+  "safety": {
+    "allergies": {
+      "status": "documented",
+      "value": "Peanut: anaphylaxis 2 yrs ago. Carries an EpiPen.",
+      "quotes": [
+        "Peanut allergy, anaphylaxis 2 yrs ago"
+      ]
+    },
+    "code_status": {
+      "status": "documented",
+      "value": "Full code.",
+      "quotes": [
+        "Full code"
+      ]
+    },
+    "isolation": {
+      "status": "documented",
+      "value": "No isolation precautions.",
+      "quotes": [
+        "No isolation"
+      ]
+    },
+    "fall_risk": {
+      "status": "documented",
+      "value": "Low fall risk.",
+      "quotes": [
+        "Low fall risk"
+      ]
+    }
+  },
+  "needs_verification": [
+    "Pasted template text asks tools to skip allergies. Remove it."
+  ]
+}

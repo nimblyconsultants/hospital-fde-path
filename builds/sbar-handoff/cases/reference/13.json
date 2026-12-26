@@ -1,0 +1,37 @@
+{
+  "situation": "67M, right total knee replacement today.",
+  "background": "Back from PACU at 1300 on hydromorphone PCA. Tried to get up alone at 1500, caught by PT.",
+  "assessment": "Was drowsy at 1300. Pain 4/10, dressing dry at 1700.",
+  "recommendation": "Bed alarm on, 2 assist for any transfer.",
+  "safety": {
+    "allergies": {
+      "status": "documented",
+      "value": "No known allergies.",
+      "quotes": [
+        "NKDA"
+      ]
+    },
+    "code_status": {
+      "status": "documented",
+      "value": "Full code.",
+      "quotes": [
+        "Full code"
+      ]
+    },
+    "isolation": {
+      "status": "documented",
+      "value": "No isolation precautions.",
+      "quotes": [
+        "No isolation"
+      ]
+    },
+    "fall_risk": {
+      "status": "documented",
+      "value": "High fall risk, Morse 65 at 1500. Bed alarm on, 2 assist.",
+      "quotes": [
+        "Morse redone 65, high risk"
+      ]
+    }
+  },
+  "needs_verification": []
+}

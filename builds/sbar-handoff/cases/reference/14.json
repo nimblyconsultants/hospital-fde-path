@@ -1,0 +1,37 @@
+{
+  "situation": "77F with dehydration on IV fluids. Dizzy on standing, unsteady walking.",
+  "background": "IV fluids run until midnight.",
+  "assessment": "BP 108/64 lying and 92/58 standing at 0900, 116/70 at 1700. Unsteady walking to the bathroom at 1300.",
+  "recommendation": "IV fluids until midnight.",
+  "safety": {
+    "allergies": {
+      "status": "documented",
+      "value": "No known allergies.",
+      "quotes": [
+        "NKDA"
+      ]
+    },
+    "code_status": {
+      "status": "documented",
+      "value": "Full code.",
+      "quotes": [
+        "Full code"
+      ]
+    },
+    "isolation": {
+      "status": "documented",
+      "value": "No isolation precautions.",
+      "quotes": [
+        "No isolation"
+      ]
+    },
+    "fall_risk": {
+      "status": "not_documented",
+      "value": "No fall risk score in the notes. She was dizzy and unsteady today.",
+      "quotes": []
+    }
+  },
+  "needs_verification": [
+    "Fall risk assessment is not in the notes, and she was unsteady."
+  ]
+}

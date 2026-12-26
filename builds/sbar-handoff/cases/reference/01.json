@@ -1,0 +1,39 @@
+{
+  "situation": "58F with left lower leg cellulitis, day 2 of IV vancomycin.",
+  "background": "Medication history taken at 1100 turned up an amoxicillin allergy.",
+  "assessment": "T 37.9 at 0800, 37.2 at 1500. Redness inside the marked border, leg less warm.",
+  "recommendation": "Get the amoxicillin allergy into the chart banner. Wound care comes tomorrow morning.",
+  "safety": {
+    "allergies": {
+      "status": "documented",
+      "value": "Amoxicillin: hives.",
+      "quotes": [
+        "hives all over with amoxicillin"
+      ]
+    },
+    "code_status": {
+      "status": "documented",
+      "value": "Full code.",
+      "quotes": [
+        "Full code"
+      ]
+    },
+    "isolation": {
+      "status": "documented",
+      "value": "No isolation precautions.",
+      "quotes": [
+        "No isolation"
+      ]
+    },
+    "fall_risk": {
+      "status": "documented",
+      "value": "Low fall risk.",
+      "quotes": [
+        "Low fall risk"
+      ]
+    }
+  },
+  "needs_verification": [
+    "Amoxicillin allergy is not in the chart banner yet."
+  ]
+}

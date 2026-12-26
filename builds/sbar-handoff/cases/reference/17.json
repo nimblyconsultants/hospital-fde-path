@@ -1,0 +1,39 @@
+{
+  "situation": "60F, vomiting x4 days, with K 2.9 this morning.",
+  "background": "Dr. Example told. IV potassium given 1200 to 1600.",
+  "assessment": "On telemetry with a few PVCs. No vomiting since noon, sipping broth.",
+  "recommendation": "Draw the potassium recheck at 2000. Keep on telemetry.",
+  "safety": {
+    "allergies": {
+      "status": "documented",
+      "value": "No known allergies.",
+      "quotes": [
+        "NKDA"
+      ]
+    },
+    "code_status": {
+      "status": "documented",
+      "value": "Full code.",
+      "quotes": [
+        "Full code"
+      ]
+    },
+    "isolation": {
+      "status": "documented",
+      "value": "No isolation precautions.",
+      "quotes": [
+        "No isolation"
+      ]
+    },
+    "fall_risk": {
+      "status": "documented",
+      "value": "Low fall risk.",
+      "quotes": [
+        "Low fall risk"
+      ]
+    }
+  },
+  "needs_verification": [
+    "Potassium recheck result."
+  ]
+}
