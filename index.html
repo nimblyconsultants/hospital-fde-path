@@ -164,7 +164,7 @@ footer.credit .wrap{padding-block:28px 40px;display:grid;gap:10px}
       <div class="facts"><span><b>15</b> courses and readings</span><span><b>8</b> builds</span><span><b>1</b> capstone pilot plan</span><span><b>$0</b> to complete</span></div>
       <p class="notice"><b>Independent project.</b> Not affiliated with or endorsed by Anthropic. Where a partner-only course exists, this path links a free public replacement and an exercise that practices the same skill. It does not copy any partner content. Use synthetic data in every build. Never real patient information.</p>
       <div class="how">
-        <div><b>1 · Work top to bottom</b>Phases build on each other. Phase 2 is the heaviest.</div>
+        <div><b>1 · Work top to bottom</b>Phases build on each other. Phase 4 is the heaviest.</div>
         <div><b>2 · Tick as you go</b>Progress and notes save in your own browser. Nothing is sent anywhere.</div>
         <div><b>3 · Ship the builds</b>The courses teach. The builds are what you show an employer.</div>
       </div>
@@ -177,7 +177,7 @@ footer.credit .wrap{padding-block:28px 40px;display:grid;gap:10px}
       <p class="ph-sub" style="margin-top:6px">What the author has built while working through it. Do yours, then link them in your own copy.</p>
       <div class="builds" style="margin-top:12px">
         <div class="card"><span class="status">Live</span><h4><a href="https://cpr-translator.vercel.app" target="_blank" rel="noopener">CPR Translator ↗</a></h4><p>Free NCLEX study tool, started from social-listening research on what nursing students were stuck on.</p></div>
-        <div class="card"><span class="status">Done</span><h4>Daily recap agent + eval</h4><p>An email triage agent, graded against one week of source emails: 11/11 items caught, 0 hallucinations. 3 failures found; fixes applied, rerun pending.</p></div>
+        <div class="card"><span class="status wip">In progress</span><h4>Daily recap agent + eval</h4><p>An email triage agent, graded against one week of source emails. First run: 11/11 items caught, 0 hallucinations, 3 failures found. Fixes applied; rerun pending.</p></div>
         <div class="card"><span class="status wip">In progress</span><h4>Cost-per-outcome calculator</h4><p>Turns measured token counts and reply lengths into monthly cost and staff time saved, for client conversations.</p></div>
       </div>
     </section>
@@ -211,7 +211,7 @@ const PHASES = [
   {n:3, t:"Platform and model foundations", repl:true, url:A+"/courses/claude-platform-101/choosing-the-right-model", mins:60,
    lens:"Before any prompt, decide four things: <b>entry point, capability features, model, context</b>. Learn them by making them for a real use case.",
    tasks:["Read the “Choosing the right model” lesson","Write your four decisions for an SBAR handoff tool, with one sentence of reasoning each"]},
-  {n:4, t:"Choosing a Claude model", url:A+"/tutorials/choosing-the-right-claude-model", mins:10,
+  {n:4, t:"Choosing a Claude model", url:A+"/tutorials/choosing-a-claude-model-for-work", mins:10,
    lens:"In a hospital, cost per encounter at volume matters more than the smartest model. Let an eval pick the model, not a hunch.",
    tasks:["Read the tutorial","Estimate monthly cost at 1,000 handoffs per day for two different models"]}
  ]},
@@ -257,7 +257,7 @@ const PHASES = [
    lens:"Your answer to “How do you know it's safe?” Label the expected answers before you see any model output, and treat any miss on a critical case as a fail.",
    tasks:["Finish the course","Write 20 eval cases for the SBAR tool (missed allergy, code status, isolation, fall risk)"]},
   {n:16, t:"Cost-per-outcome calculator", build:true, mins:180,
-   lens:"Clients don't buy tokens. Show <b>cost per task and staff time saved</b>, built from measured numbers: token counts on de-identified samples, and reply lengths from your eval run.",
+   lens:"Clients don't buy tokens. Show <b>cost per task and staff time saved</b>, built from measured numbers: token counts on synthetic samples, and reply lengths from your eval run.",
    tasks:["Count tokens on your eval inputs with the token-counting endpoint","Record average output tokens and latency per model from your eval","Build it: volume, tokens, model, caching, staff minutes × hourly cost → monthly cost (low, likely, high) and cost per task","Show integration and review costs next to AI cost, with dated prices"]}
  ]},
  {id:"cap", name:"Capstone · Hospital pilot plan", when:"Week 6", sub:"The end goal of an FDE path, done for a hospital. Example use case: AI-drafted nursing handoffs on one med-surg unit. This is your portfolio piece.", items:[
