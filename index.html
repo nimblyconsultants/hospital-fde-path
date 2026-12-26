@@ -178,7 +178,7 @@ footer.credit .wrap{padding-block:28px 40px;display:grid;gap:10px}
       <div class="builds" style="margin-top:12px">
         <div class="card"><span class="status">Live</span><h4><a href="https://cpr-translator.vercel.app" target="_blank" rel="noopener">CPR Translator ↗</a></h4><p>Free NCLEX study tool, started from social-listening research on what nursing students were stuck on.</p></div>
         <div class="card"><span class="status wip">In progress</span><h4>Daily recap agent + eval</h4><p>An email triage agent, graded against one week of source emails. First run: 11/11 items caught, 0 hallucinations, 3 failures found. Fixes applied; rerun pending.</p></div>
-        <div class="card"><span class="status wip">In progress</span><h4>Cost-per-outcome calculator</h4><p>Turns measured token counts and reply lengths into monthly cost and staff time saved, for client conversations.</p></div>
+        <div class="card"><span class="status wip">In progress</span><h4>Cost-per-outcome calculator</h4><p>Prices two hospital tasks, SBAR handoffs and plain-language discharge instructions, from measured token counts on Synthea synthetic patients. Output: monthly cost and staff time saved.</p></div>
       </div>
     </section>
   </div>
@@ -257,8 +257,9 @@ const PHASES = [
    lens:"Your answer to “How do you know it's safe?” Label the expected answers before you see any model output, and treat any miss on a critical case as a fail.",
    tasks:["Finish the course","Write 20 eval cases for the SBAR tool (missed allergy, code status, isolation, fall risk)"]},
   {n:16, t:"Cost-per-outcome calculator", build:true, mins:180,
-   lens:"Clients don't buy tokens. Show <b>cost per task and staff time saved</b>, built from measured numbers: token counts on synthetic samples, and reply lengths from your eval run.",
-   tasks:["Count tokens on your eval inputs with the token-counting endpoint","Record average output tokens and latency per model from your eval","Build it: volume, tokens, model, caching, staff minutes × hourly cost → monthly cost (low, likely, high) and cost per task","Show integration and review costs next to AI cost, with dated prices"]}
+   lens:"Clients don't buy tokens. Show <b>cost per task and staff time saved</b>, built from measured numbers. Use two examples with different cost profiles: <b>SBAR handoffs</b> (long chart in, short note out) and <b>plain-language discharge instructions</b> (long summary in, readable rewrite out). Synthea's free synthetic patients make the test data safe to share.",
+   extra:[["Synthea synthetic patients","https://synthetichealth.github.io/synthea/"]],
+   tasks:["Generate synthetic patients with Synthea; turn them into 10 handoff inputs and 10 discharge summaries","Count input tokens on both sets, then run your eval to record average output tokens and latency per model","Build it: two presets, volume, tokens, model, caching, staff minutes × hourly cost → monthly cost (low, likely, high) and cost per task","Show integration and review costs next to AI cost, with dated prices"]}
  ]},
  {id:"cap", name:"Capstone · Hospital pilot plan", when:"Week 6", sub:"The end goal of an FDE path, done for a hospital. Example use case: AI-drafted nursing handoffs on one med-surg unit. This is your portfolio piece.", items:[
   {n:17, t:"Write the pilot plan", hosp:true, mins:180,
