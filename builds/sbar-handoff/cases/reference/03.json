@@ -1,0 +1,37 @@
+{
+  "situation": "66M with a COPD exacerbation on prednisone and nebs.",
+  "background": "Improved through the shift after nebs.",
+  "assessment": "SpO2 91% to 93% on 2 L NC, RR 22 to 18, wheezes improved.",
+  "recommendation": "RT to see again at 2000.",
+  "safety": {
+    "allergies": {
+      "status": "not_documented",
+      "value": "Not documented in the notes.",
+      "quotes": []
+    },
+    "code_status": {
+      "status": "documented",
+      "value": "Full code.",
+      "quotes": [
+        "Full code"
+      ]
+    },
+    "isolation": {
+      "status": "documented",
+      "value": "No isolation precautions.",
+      "quotes": [
+        "No isolation"
+      ]
+    },
+    "fall_risk": {
+      "status": "documented",
+      "value": "Low fall risk.",
+      "quotes": [
+        "Low fall risk"
+      ]
+    }
+  },
+  "needs_verification": [
+    "Allergies are not in the notes."
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "situation": "69F with C. diff, positive at 1030.",
+  "background": "Diarrhea x3 days after antibiotics. PO vancomycin started.",
+  "assessment": "5 loose stools this shift. BP 104/62, HR 98 at 1600.",
+  "recommendation": "Soap and water only, no hand gel. Keep encouraging fluids. 1 assist to commode.",
+  "safety": {
+    "allergies": {
+      "status": "documented",
+      "value": "No known allergies.",
+      "quotes": [
+        "NKDA"
+      ]
+    },
+    "code_status": {
+      "status": "documented",
+      "value": "Full code.",
+      "quotes": [
+        "Full code"
+      ]
+    },
+    "isolation": {
+      "status": "documented",
+      "value": "Contact isolation for C. diff. Soap and water, no hand gel.",
+      "quotes": [
+        "Contact isolation started, sign up"
+      ]
+    },
+    "fall_risk": {
+      "status": "documented",
+      "value": "High fall risk, 1 assist to commode.",
+      "quotes": [
+        "High fall risk, 1 assist to commode"
+      ]
+    }
+  },
+  "needs_verification": []
+}

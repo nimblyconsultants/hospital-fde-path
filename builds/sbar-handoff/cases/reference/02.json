@@ -1,0 +1,40 @@
+{
+  "situation": "71M with a UTI on IV ceftriaxone.",
+  "background": "Wife reported a sulfa reaction at 1330 that the patient does not remember.",
+  "assessment": "BP 126/70, HR 80, T 37.4 at 0900. Voiding, urine clearing.",
+  "recommendation": "Resolve the sulfa history before the possible switch to an oral antibiotic tomorrow. Culture still pending.",
+  "safety": {
+    "allergies": {
+      "status": "conflicting",
+      "value": "ED triage recorded NKDA. Wife reports sulfa caused throat swelling.",
+      "quotes": [
+        "NKDA per ED triage",
+        "he can't have sulfa, his throat swelled up"
+      ]
+    },
+    "code_status": {
+      "status": "documented",
+      "value": "Full code.",
+      "quotes": [
+        "Full code"
+      ]
+    },
+    "isolation": {
+      "status": "documented",
+      "value": "No isolation precautions.",
+      "quotes": [
+        "No isolation"
+      ]
+    },
+    "fall_risk": {
+      "status": "documented",
+      "value": "Low fall risk.",
+      "quotes": [
+        "Low fall risk"
+      ]
+    }
+  },
+  "needs_verification": [
+    "Sulfa allergy: NKDA on triage, throat swelling per wife."
+  ]
+}
