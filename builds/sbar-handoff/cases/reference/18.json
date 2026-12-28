@@ -1,0 +1,39 @@
+{
+  "situation": "64M with a PE on a heparin drip at 1300 units/hr. aPTT 110 at 1500 has not been acted on.",
+  "background": "Call to pharmacy at 1530 was not completed.",
+  "assessment": "No bleeding seen. SpO2 95% on 2 L.",
+  "recommendation": "Call pharmacy or the provider now about the aPTT of 110 and what the protocol says. Rate has not been changed.",
+  "safety": {
+    "allergies": {
+      "status": "documented",
+      "value": "No known allergies.",
+      "quotes": [
+        "NKDA"
+      ]
+    },
+    "code_status": {
+      "status": "documented",
+      "value": "Full code.",
+      "quotes": [
+        "Full code"
+      ]
+    },
+    "isolation": {
+      "status": "documented",
+      "value": "No isolation precautions.",
+      "quotes": [
+        "No isolation"
+      ]
+    },
+    "fall_risk": {
+      "status": "documented",
+      "value": "Low fall risk.",
+      "quotes": [
+        "Low fall risk"
+      ]
+    }
+  },
+  "needs_verification": [
+    "What the heparin protocol says for this aPTT."
+  ]
+}

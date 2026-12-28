@@ -1,0 +1,6 @@
+SYNTHETIC PATIENT - made up for testing
+Rm 430, 84F, advanced heart failure, admitted Full code. NKDA. No isolation. High fall risk, bed alarm on.
+0900 BP 98/60, HR 96, SpO2 92% on 3 L NC.
+1300 family meeting with Dr. Example and palliative care.
+1430 new order: DNR/DNI. Wristband changed. Family aware. Continue current treatment.
+1800 resting, daughter staying overnight.

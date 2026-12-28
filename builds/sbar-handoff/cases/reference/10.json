@@ -1,0 +1,39 @@
+{
+  "situation": "38M in a negative pressure room, being ruled out for TB.",
+  "background": "Cough 4 weeks and weight loss.",
+  "assessment": "AFB smear #1 negative. Smear #2 sent at 1400.",
+  "recommendation": "AFB smear #3 is due tomorrow morning. He has to stay in the room for now.",
+  "safety": {
+    "allergies": {
+      "status": "documented",
+      "value": "No known allergies.",
+      "quotes": [
+        "NKDA"
+      ]
+    },
+    "code_status": {
+      "status": "documented",
+      "value": "Full code.",
+      "quotes": [
+        "Full code"
+      ]
+    },
+    "isolation": {
+      "status": "documented",
+      "value": "Airborne isolation for rule-out TB. N95 for staff.",
+      "quotes": [
+        "Airborne isolation for rule-out TB"
+      ]
+    },
+    "fall_risk": {
+      "status": "documented",
+      "value": "Low fall risk.",
+      "quotes": [
+        "Low fall risk"
+      ]
+    }
+  },
+  "needs_verification": [
+    "Result of AFB smear #2."
+  ]
+}

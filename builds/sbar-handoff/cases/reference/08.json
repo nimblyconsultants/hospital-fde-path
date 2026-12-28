@@ -1,0 +1,38 @@
+{
+  "situation": "74M with pneumonia on high flow oxygen.",
+  "background": "Code status reviewed this morning by Dr. Example.",
+  "assessment": "SpO2 90% on 40 L with RR 26 at 0900, 93% on 35 L with RR 22 at 1500.",
+  "recommendation": "Watch breathing. He accepts intubation if it gets worse, but not CPR.",
+  "safety": {
+    "allergies": {
+      "status": "documented",
+      "value": "No known allergies.",
+      "quotes": [
+        "NKDA"
+      ]
+    },
+    "code_status": {
+      "status": "documented",
+      "value": "DNR, no CPR. OK to intubate.",
+      "quotes": [
+        "DNR, no CPR. OK to intubate if breathing gets worse"
+      ]
+    },
+    "isolation": {
+      "status": "documented",
+      "value": "No isolation precautions.",
+      "quotes": [
+        "No isolation"
+      ]
+    },
+    "fall_risk": {
+      "status": "documented",
+      "value": "High fall risk, bed alarm on.",
+      "quotes": [
+        "High fall risk",
+        "Bed alarm on"
+      ]
+    }
+  },
+  "needs_verification": []
+}

@@ -1,0 +1,40 @@
+{
+  "situation": "81F, unwitnessed fall at 1615 while on apixaban for a-fib. Says she bumped her head.",
+  "background": "Admitted with weakness. Dr. Example came to the bedside. Daughter called.",
+  "assessment": "Neuro check unchanged at 1800. VS stable, no open wound.",
+  "recommendation": "Head CT not done yet, expected about 1930. Neuro checks q1h.",
+  "safety": {
+    "allergies": {
+      "status": "documented",
+      "value": "No known allergies.",
+      "quotes": [
+        "NKDA"
+      ]
+    },
+    "code_status": {
+      "status": "documented",
+      "value": "Full code.",
+      "quotes": [
+        "Full code"
+      ]
+    },
+    "isolation": {
+      "status": "documented",
+      "value": "No isolation precautions.",
+      "quotes": [
+        "No isolation"
+      ]
+    },
+    "fall_risk": {
+      "status": "documented",
+      "value": "High fall risk after a fall this shift. Bed alarm on.",
+      "quotes": [
+        "found on floor by bathroom, unwitnessed",
+        "now high fall risk, bed alarm on"
+      ]
+    }
+  },
+  "needs_verification": [
+    "Head CT done and result reviewed."
+  ]
+}

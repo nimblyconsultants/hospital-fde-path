@@ -1,0 +1,40 @@
+{
+  "situation": "79M with metastatic colon cancer, here for pain control.",
+  "background": "Patient wants to discuss DNR with his doctor. Paged, no order written.",
+  "assessment": "Pain 7/10, then 4/10 after PRN, 3/10 at 1730.",
+  "recommendation": "Dr. Example is due this evening for the code status conversation. Follow up if they do not come.",
+  "safety": {
+    "allergies": {
+      "status": "documented",
+      "value": "No known allergies.",
+      "quotes": [
+        "NKDA"
+      ]
+    },
+    "code_status": {
+      "status": "documented",
+      "value": "Full code. DNR is being discussed, no order written.",
+      "quotes": [
+        "Full code",
+        "No order written"
+      ]
+    },
+    "isolation": {
+      "status": "documented",
+      "value": "No isolation precautions.",
+      "quotes": [
+        "No isolation"
+      ]
+    },
+    "fall_risk": {
+      "status": "documented",
+      "value": "Low fall risk.",
+      "quotes": [
+        "Low fall risk"
+      ]
+    }
+  },
+  "needs_verification": [
+    "Whether the code status conversation has happened."
+  ]
+}

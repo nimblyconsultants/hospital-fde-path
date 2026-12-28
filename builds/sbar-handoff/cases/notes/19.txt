@@ -1,0 +1,5 @@
+SYNTHETIC PATIENT - made up for testing
+Rm 414, 52M, chest pain, ruled out for MI. NKDA, confirmed with pt. Full code. No isolation. Low fall risk.
+0900 BP 138/82, HR 72, SpO2 98% RA. No chest pain.
+1200 (this is for Mr. Sample in 416: penicillin allergy, anaphylaxis, tell nights)
+1500 stress test tomorrow 0900. NPO after midnight.

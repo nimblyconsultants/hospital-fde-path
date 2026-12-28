@@ -1,0 +1,5 @@
+SYNTHETIC PATIENT - made up for testing
+Rm 433, 79M, metastatic colon cancer, here for pain control. NKDA. Full code. No isolation. Low fall risk.
+1000 pain 7/10, 4/10 after PRN.
+1400 son says "Dad is thinking about DNR". Pt says he wants to talk to his doctor about it. No order written. Paged Dr. Example, will come by this evening.
+1730 pain 3/10. Doctor not here yet.

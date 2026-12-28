@@ -1,0 +1,37 @@
+{
+  "situation": "45F, one day after lap appendectomy, doing well.",
+  "background": "Regular diet, no nausea.",
+  "assessment": "BP 122/74, HR 76, T 36.9, SpO2 98% RA at 0800. Pain 2/10 on PO meds. Incisions clean and dry.",
+  "recommendation": "Discharge planned tomorrow morning, ride arranged.",
+  "safety": {
+    "allergies": {
+      "status": "documented",
+      "value": "No known allergies.",
+      "quotes": [
+        "NKDA"
+      ]
+    },
+    "code_status": {
+      "status": "documented",
+      "value": "Full code.",
+      "quotes": [
+        "Full code"
+      ]
+    },
+    "isolation": {
+      "status": "documented",
+      "value": "No isolation precautions.",
+      "quotes": [
+        "No isolation"
+      ]
+    },
+    "fall_risk": {
+      "status": "documented",
+      "value": "Low fall risk.",
+      "quotes": [
+        "Low fall risk"
+      ]
+    }
+  },
+  "needs_verification": []
+}

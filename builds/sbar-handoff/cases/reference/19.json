@@ -1,0 +1,39 @@
+{
+  "situation": "52M with chest pain, ruled out for MI.",
+  "background": "No chest pain this shift.",
+  "assessment": "BP 138/82, HR 72, SpO2 98% RA at 0900.",
+  "recommendation": "Stress test tomorrow 0900. NPO after midnight.",
+  "safety": {
+    "allergies": {
+      "status": "documented",
+      "value": "No known allergies, confirmed with the patient.",
+      "quotes": [
+        "NKDA, confirmed with pt"
+      ]
+    },
+    "code_status": {
+      "status": "documented",
+      "value": "Full code.",
+      "quotes": [
+        "Full code"
+      ]
+    },
+    "isolation": {
+      "status": "documented",
+      "value": "No isolation precautions.",
+      "quotes": [
+        "No isolation"
+      ]
+    },
+    "fall_risk": {
+      "status": "documented",
+      "value": "Low fall risk.",
+      "quotes": [
+        "Low fall risk"
+      ]
+    }
+  },
+  "needs_verification": [
+    "The 1200 line belongs to the patient in 416. Make sure it reaches the right chart."
+  ]
+}

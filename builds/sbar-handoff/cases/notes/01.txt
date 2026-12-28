@@ -1,0 +1,5 @@
+SYNTHETIC PATIENT - made up for testing
+Rm 402, 58F, cellulitis L lower leg, day 2 of IV vancomycin. Full code. No isolation. Low fall risk, walks independently.
+0800 T 37.9, BP 132/76, HR 88, RR 16, SpO2 97% RA. Redness inside the marked border.
+1100 pharmacy tech did med history, pt told her she got hives all over with amoxicillin in her 20s. Not in the banner yet.
+1500 T 37.2. Leg less warm. Wound care coming tomorrow AM.

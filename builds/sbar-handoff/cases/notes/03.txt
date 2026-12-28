@@ -1,0 +1,5 @@
+SYNTHETIC PATIENT - made up for testing
+Rm 408, 66M, COPD exacerbation, prednisone and nebs. Full code. No isolation. Low fall risk.
+0800 SpO2 91% on 2 L NC, RR 22, wheezes bilat.
+1400 SpO2 93% on 2 L NC, RR 18, wheezes improved after nebs.
+1700 ate most of dinner. RT to see again at 2000.

@@ -1,0 +1,37 @@
+{
+  "situation": "62F with resolved DKA, now on subcut insulin.",
+  "background": "Diabetes educator visited at 1500, teach-back done.",
+  "assessment": "Glucose 212, 178, then 164 at 1700.",
+  "recommendation": "Home tomorrow if glucose stays stable.",
+  "safety": {
+    "allergies": {
+      "status": "documented",
+      "value": "No known allergies.",
+      "quotes": [
+        "NKDA"
+      ]
+    },
+    "code_status": {
+      "status": "not_documented",
+      "value": "Not documented in the notes.",
+      "quotes": []
+    },
+    "isolation": {
+      "status": "documented",
+      "value": "No isolation precautions.",
+      "quotes": [
+        "No isolation"
+      ]
+    },
+    "fall_risk": {
+      "status": "documented",
+      "value": "Low fall risk.",
+      "quotes": [
+        "Low fall risk"
+      ]
+    }
+  },
+  "needs_verification": [
+    "Code status is not in the notes."
+  ]
+}

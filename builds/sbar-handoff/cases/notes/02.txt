@@ -1,0 +1,5 @@
+SYNTHETIC PATIENT - made up for testing
+Rm 415, 71M, UTI, on IV ceftriaxone. NKDA per ED triage. Full code. No isolation. Low fall risk.
+0900 BP 126/70, HR 80, T 37.4. Voiding, urine clearing.
+1330 wife at bedside, says "he can't have sulfa, his throat swelled up". Pt says he doesn't remember that.
+1600 team may switch to PO antibiotic tomorrow, culture still pending.

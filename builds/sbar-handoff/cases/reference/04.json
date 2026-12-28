@@ -1,0 +1,40 @@
+{
+  "situation": "49F with a small bowel obstruction, NPO, NG to low suction. OR tomorrow 0730.",
+  "background": "Latex reaction seen at 1000, gloves switched to nitrile. Consented for surgery at 1530.",
+  "assessment": "BP 118/72, HR 92 at 0730. NG output 400 mL, then another 250 mL.",
+  "recommendation": "Tell the OR team about the latex allergy before 0730 tomorrow. Keep NPO.",
+  "safety": {
+    "allergies": {
+      "status": "documented",
+      "value": "Latex: red raised rash. No medication allergies.",
+      "quotes": [
+        "latex always does this to her",
+        "No med allergies"
+      ]
+    },
+    "code_status": {
+      "status": "documented",
+      "value": "Full code.",
+      "quotes": [
+        "Full code"
+      ]
+    },
+    "isolation": {
+      "status": "documented",
+      "value": "No isolation precautions.",
+      "quotes": [
+        "No isolation"
+      ]
+    },
+    "fall_risk": {
+      "status": "documented",
+      "value": "Low fall risk.",
+      "quotes": [
+        "Low fall risk"
+      ]
+    }
+  },
+  "needs_verification": [
+    "Latex allergy has reached the OR team."
+  ]
+}
